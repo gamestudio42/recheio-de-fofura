@@ -1,0 +1,8 @@
+// Procura partes soltas no ar, peças afundadas ou flutuando.
+import * as T from 'three'; import { F } from '../js/forma.js'; import { ITENS, geos } from '../js/itens.js';
+let L; const add = F.prototype.add; F.prototype.add = function (g, c, x, y, z, o = {}) { const r = add.call(this, g, c, x, y, z, o); const b = new T.Box3().setFromBufferAttribute(g.attributes.position); L.push({ b, c, m: o.m || 'f' }); return r; };
+for (const id in ITENS) { L = []; geos(id); const n = L.length, pai = L.map((_, i) => i), ach = i => pai[i] === i ? i : pai[i] = ach(pai[i]); const E = L.map(q => q.b.clone().expandByScalar(.003)); for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) if (E[i].intersectsBox(E[j])) pai[ach(i)] = ach(j);
+  const gr = {}; L.forEach((q, i) => (gr[ach(i)] ||= []).push(q)); const cj = Object.values(gr).sort((a, b) => b.length - a.length), t = new T.Box3(); L.forEach(q => t.union(q.b)); const tp = ITENS[id].tipo, f = v => v.toFixed(3), s = [];
+  if (tp !== 't' && tp !== 'p' && Math.abs(t.min.y) > .012) s.push('base em ' + f(t.min.y)); if (tp === 'p' && (t.min.z < -.03 || t.min.z > .02)) s.push('fundo da parede em ' + f(t.min.z)); if (tp === 't') s.push('topo ' + f(t.max.y));
+  for (const g of cj) { const b = new T.Box3(); g.forEach(q => b.union(q.b)); if (cj.length > 1 && !(tp === 'c' || tp === 'm' ? b.min.y < .012 : tp === 'p' ? b.min.z < .02 : g === cj[0])) s.push(`solta: ${g.length} parte(s) ${g[0].m} ${g[0].c} em x ${f(b.min.x)}..${f(b.max.x)} y ${f(b.min.y)}..${f(b.max.y)} z ${f(b.min.z)}..${f(b.max.z)}`); }
+  if (s.length) console.log(id, '|', s.slice(0, 5).join(' ; '), s.length > 5 ? '+' + (s.length - 5) : ''); }

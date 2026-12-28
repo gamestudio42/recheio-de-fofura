@@ -1,0 +1,6 @@
+// Fotografa o jogo no Chrome. Uso: node ver.mjs pasta roteiro
+import { chromium } from 'playwright-core'; import fs from 'fs';
+const [, , pasta, rot, q = 'bonita', gpu = ''] = process.argv; fs.mkdirSync(pasta, { recursive: true });
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', gpu === 'intel' ? '--force_low_power_gpu' : '--force_high_performance_gpu'] }), p = await b.newPage({ viewport: { width: 1520, height: 800 } }); p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log(m.type(), m.text().slice(0, 600)); }); p.on('pageerror', e => console.log('ERRO', e.stack.slice(0, 600)));
+p.setDefaultTimeout(5000); await p.goto(new URL('jogar.html', import.meta.url).href + '?teste&q=' + q, { timeout: 45000 }); await p.waitForFunction(() => window.conf, null, { timeout: 40000 }); await p.waitForTimeout(1500); console.log(await p.evaluate(() => { const g = conf.r.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); return g.getParameter(e.UNMASKED_RENDERER_WEBGL); }));
+const foto = n => p.screenshot({ path: `${pasta}/${n}.png` }), J = (f, a) => p.evaluate(f, a); await (await import(new URL(rot, import.meta.url).href)).default({ p, foto, J }); await b.close();

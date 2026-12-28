@@ -1,0 +1,24 @@
+{
+  "name": "recheio-de-fofura",
+  "version": "0.1.0-alpha",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "montar": "node montar.mjs",
+    "site": "node montar.mjs --site"
+  },
+  "dependencies": {
+    "@fontsource/bagel-fat-one": "^6.0.0",
+    "@fontsource/figtree": "^6.0.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  },
+  "license": "AGPL-3.0-or-later",
+  "description": "Recheio de Fofura: a cozy confectionery in a dollhouse kitchen.",
+  "engines": {
+    "node": ">=22"
+  }
+}

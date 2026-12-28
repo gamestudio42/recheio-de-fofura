@@ -1,0 +1,28 @@
+// O livro de receitas: tudo o que a Eliz sabe fazer e as criações que já saíram da bancada.
+import { SABORES, RECHEIOS, TIPOS, NOME_T, nome, estrelas, sabores } from './doces.js';
+import { BASE, PADRAO } from './oficina.js';
+import { IC } from './icones.js';
+export const chave = e => `${e.t}:${e.t === 'torta' ? e.recheio : e.t === 'doces' ? e.tipo : e.sabor}`;
+const PAR = { baunilha: 'chantilly', chocolate: 'brigadeiro', cenoura: 'brigadeiro', morango: 'morango', limao: 'limao', coco: 'doceleite' }, TAMPA = { morango: 'trelica', maca: 'trelica', limao: 'merengue', chocolate: 'aberta', maracuja: 'aberta', uva: 'coracoes', coco: 'farofa', goiaba: 'trelica' }, PASSA = { brigadeiro: 'granulado', beijinho: 'coco', bicho: 'acucar', cajuzinho: 'castanha', leite: 'acucar', limao: 'acucar' };
+const topo = (k, y) => [k, null, 0, y, 0, 0, 1, 0, 0];
+const exemplo = (t, k) => ({ ...structuredClone(PADRAO[t]), ...(t === 'bolo' ? { sabor: k, cob: PAR[k], estilo: 'pingando', topp: [topo('cereja', .131)] } : t === 'cupcake' ? { sabor: k, cob: PAR[k] } : t === 'torta' ? { recheio: k, tampa: TAMPA[k] } : { tipo: k, passa: PASSA[k] }) });
+const LISTA = { bolo: SABORES, cupcake: SABORES, torta: RECHEIOS, doces: TIPOS }, ABA = { bolo: 'Bolos', cupcake: 'Cupcakes', torta: 'Tortas', doces: 'Docinhos', minhas: 'Minhas criações' };
+const INGR = { farinha: 'Farinha', ovos: 'Ovos', leite: 'Leite', manteiga: 'Manteiga', acucar: 'Açúcar', condensado: 'Leite condensado', cacau: 'Cacau', baunilha: 'Baunilha e canela', cenouras: 'Cenouras', morangos: 'Morangos', limoes: 'Limões', coco: 'Coco', amendoim: 'Amendoim' };
+const MODO = { bolo: ['Junte tudo na tigela', 'Bata em círculos', 'Escolha a forma e os andares', 'Asse até ficar douradinho', 'Monte as camadas', 'Cubra e enfeite'], cupcake: ['Junte tudo na tigela', 'Bata em círculos', 'Encha as forminhas', 'Asse até ficar douradinho', 'Cubra e enfeite'], torta: ['Junte tudo na tigela', 'Abra a massa com o rolo', 'Ponha o recheio e feche por cima', 'Asse até ficar douradinha', 'Enfeite'], doces: ['Junte tudo na panela', 'Mexa sem parar', 'Enrole as bolinhas', 'Passe as bolinhas no confeito', 'Ponha na forminha e enfeite'] };
+export const TOTAL = Object.values(LISTA).reduce((s, l) => s + Object.keys(l).length, 0);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.textContent = h; return e; };
+export function livro(J, aba = 'bolo', n = 0) {
+  const { est, som, foto } = J, L = est.livro, cx = document.querySelector('#cartao'), F = el('div', 'livro'), feitas = Object.keys(L.feitas).length, vai = (a, i) => { som.sopro(.12, 2200, 900, .08); livro(J, a, i); }, fecha = () => { cx.hidden = true; };
+  const cab = el('div', 'cab'); for (const k in ABA) { const b = el('button', 'op txt', ABA[k]); b.setAttribute('aria-pressed', k === aba); b.onclick = () => vai(k, 0); cab.append(b); } const x = el('button', 'redondo'); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'; x.setAttribute('aria-label', 'Fechar o livro'); x.onclick = () => { som.clique(); fecha(); }; cab.append(x);
+  const E = el('div', 'pag'), D = el('div', 'pag'), img = e => { const i = el('img', 'foto'); i.alt = ''; i.src = foto.doce(e); return i; }, faz = (t, pre, txt) => { const b = el('button', 'grande', txt); b.onclick = () => { som.clique(); fecha(); J.cozinhar(t, pre); }; return b; };
+  const l = aba === 'minhas' ? L.minhas : Object.keys(LISTA[aba]), N = l.length; n = N ? (n + N) % N : 0;
+  if (aba === 'minhas' && !N) { E.append(el('h2', '', 'Página em branco'), el('p', '', 'Os doces que você terminar aparecem aqui.')); D.append(el('p', '', 'Faça o primeiro na bancada da Eliz.'), faz(null, null, 'Fazer doces')); }
+  else {
+    const e = aba === 'minhas' ? l[n] : exemplo(aba, l[n]), t = e.t, v = L.feitas[chave(e)] || 0, s = estrelas(e); E.append(img(e), el('h2', '', nome(e)), el('p', 'selo' + (v ? ' sim' : ''), aba === 'minhas' ? '★'.repeat(s) : v ? `Já fiz ${v} ${v > 1 ? 'vezes' : 'vez'}` : 'Ainda não fiz'));
+    const ing = t === 'doces' ? TIPOS[e.tipo][2] : [...BASE[t], ...(t === 'torta' ? ['manteiga'] : t === 'bolo' ? sabores(e).map(k => SABORES[k][2]) : [SABORES[e.sabor][2]])], ul = el('ul', 'ing'); for (const k of new Set(ing)) { const li = el('li'), i = el('img'); i.alt = ''; i.src = foto.item(k, J.ITENS[k].c); li.append(i, el('span', '', k === 'baunilha' ? 'Baunilha' : INGR[k] || J.ITENS[k].nome)); ul.append(li); } if (t === 'torta') { const li = el('li'), i = el('i'); i.style.background = RECHEIOS[e.recheio][1]; li.append(i, el('span', '', 'Recheio de ' + RECHEIOS[e.recheio][0].toLowerCase())); ul.append(li); }
+    const ol = el('ol'); MODO[t].forEach(m => ol.append(el('li', '', m))); const pre = aba === 'minhas' ? (({ topp, ponto, ...r }) => r)(e) : t === 'torta' ? { recheio: l[n], tampa: TAMPA[l[n]] } : t === 'doces' ? { tipo: l[n], passa: PASSA[l[n]] } : { sabor: l[n] };
+    D.append(el('h3', '', 'Ingredientes'), ul, el('h3', '', 'Modo de fazer'), ol, faz(t, pre, aba === 'minhas' ? 'Fazer outro assim' : 'Fazer esta receita'));
+  }
+  const pe = el('div', 'pe'), b = (ic, nm, d) => { const q = el('button', 'redondo'); q.innerHTML = ic; q.setAttribute('aria-label', nm); q.onclick = () => vai(aba, n + d); q.disabled = N < 2; return q; }; const seta = IC.volta.replace('<svg', '<svg style="transform:scaleX(-1)"'); pe.append(b(IC.volta, 'Página anterior', -1), el('span', '', `${N ? n + 1 : 0} de ${N}. Receitas já feitas: ${feitas} de ${TOTAL}`), b(seta, 'Próxima página', 1));
+  const M = el('div', 'miolo'); M.append(E, D); F.append(cab, M, pe); cx.replaceChildren(F); cx.hidden = false;
+}
