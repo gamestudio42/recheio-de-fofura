@@ -14,6 +14,7 @@ O jogo ganhou abertura e cara própria.
 
 - **Abertura.** Um vale de confeitos com rio de chocolate. O título se monta em letras de biscoito recheado, e a Eliz passa voando na bisnaga. O primeiro clique liga o som e o segundo pula.
 - **Menus de doce.** Glacê escorrendo nas bandejas, abas de balinha embrulhada, botões de macaron e molduras de biscoito.
+- **Escorrido novo.** O glacê dos menus e a cobertura "Escorrendo" dos bolos têm gotas de tamanhos diferentes, com brilho.
 - **Ícone** próprio, na aba do navegador.
 - No celular em pé, o título da abertura se arruma em três linhas.
 

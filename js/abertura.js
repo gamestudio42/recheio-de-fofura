@@ -29,15 +29,16 @@ const longe = (P, x, y) => { let m = 9; for (let i = 0, j = P.length - 1; i < P.
 // A cobertura: uma camada estufada que segue a distância até a borda do biscoito, com beirada lisa em qualquer curva.
 const cobs = {};
 function cobertura(ch, F0, bb) {
-  if (cobs[ch]) return cobs[ch].clone(); const e = .05, M = .14, L = .17, H = .15, nx = Math.ceil((bb.max.x - bb.min.x) / e) + 2, ny = Math.ceil((bb.max.y - bb.min.y) / e) + 2, x0 = bb.min.x - e, y0 = bb.min.y - e, D = new Float32Array((nx + 1) * (ny + 1));
+  if (cobs[ch]) return cobs[ch].clone(); const e = .06, M = .14, L = .17, H = .15, nx = Math.ceil((bb.max.x - bb.min.x) / e) + 2, ny = Math.ceil((bb.max.y - bb.min.y) / e) + 2, x0 = bb.min.x - e, y0 = bb.min.y - e, D = new Float32Array((nx + 1) * (ny + 1));
   const d = (x, y) => { let m = -9; for (const [P, B] of F0) { let k = longe(P, x, y) * (dentro(P, x, y) ? 1 : -1); for (const h of B) k = Math.min(k, longe(h, x, y) * (dentro(h, x, y) ? -1 : 1)); m = Math.max(m, k); } return m - M; };
   for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) D[j * (nx + 1) + i] = d(x0 + i * e, y0 + j * e);
   const pos = [], idx = [], nos = new Map(), alt = v => H * Math.sqrt(1 - (1 - clamp(v / L)) ** 2), no = i => { if (!nos.has(i)) { nos.set(i, pos.length / 3); pos.push(x0 + (i % (nx + 1)) * e, y0 + Math.floor(i / (nx + 1)) * e, alt(D[i])); } return nos.get(i); }, corte = (a, b) => { const k = a < b ? a + '_' + b : b + '_' + a; if (!nos.has(k)) { const t = D[a] / (D[a] - D[b]), w = nx + 1; nos.set(k, pos.length / 3); pos.push(x0 + lerp(a % w, b % w, t) * e, y0 + lerp(Math.floor(a / w), Math.floor(b / w), t) * e, 0); } return nos.get(k); };
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, q = [a, a + 1, a + nx + 2, a + nx + 1]; for (const t of (i + j) % 2 ? [[0, 1, 2], [0, 2, 3]] : [[0, 1, 3], [1, 2, 3]]) { const v = [], c = t.map(k => q[k]); for (let k = 0; k < 3; k++) { const A = c[k], B = c[(k + 1) % 3]; if (D[A] > 0) v.push(no(A)); if (D[A] > 0 !== D[B] > 0) v.push(corte(A, B)); } for (let k = 2; k < v.length; k++) idx.push(v[0], v[k - 1], v[k]); } }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return (cobs[ch] = g).clone();
 }
+const chapas = {}; // cada letra é cortada uma vez só, mesmo repetida
 export function letra(ch, cob, rec, sem) {
-  const f = new F(sem), sh = forma(ch), R = rng(sem * 7 + 1), meioX = LETRAS[ch][0] * S / 2, ex = (depth, b, off, seg, z, c, m, som) => { const g = toCreasedNormals(new T.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelOffset: off, bevelSegments: seg, curveSegments: 10 }), .75); g.deleteAttribute('uv'); f.add(g, c, -meioX, 0, z, { m, som }); }, t = CORPO / 3;
+  const f = new F(sem), sh = forma(ch), R = rng(sem * 7 + 1), meioX = LETRAS[ch][0] * S / 2, ex = (depth, b, off, seg, z, c, m, som) => { const ch2 = [ch, depth, b].join(), g = (chapas[ch2] ||= toCreasedNormals(new T.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelOffset: off, bevelSegments: seg, curveSegments: 7 }), .75)).clone(); g.deleteAttribute('uv'); f.add(g, c, -meioX, 0, z, { m, som }); }, t = CORPO / 3;
   ex(t - .14, .07, -.07, 2, -CORPO / 2 + .07, COR.bis, 'f', .1); ex(t - .12, .11, -.12, 4, -t / 2 + .06, rec, 'b', .04); ex(t - .14, .07, -.07, 2, t / 2 + .07, COR.bis, 'f', .1); // biscoito, recheio, biscoito
   const F0 = sh.map(s => [s.getPoints(10), s.holes.map(h => h.getPoints(10))]), bb = new T.Box2(); for (const [P] of F0) for (const q of P) bb.expandByPoint(q);
   f.add(cobertura(ch, F0, bb), cob, -meioX, 0, CORPO / 2 - .01, { m: 'b', som: .06 });
