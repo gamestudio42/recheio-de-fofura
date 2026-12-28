@@ -8,7 +8,7 @@ Como o número anda:
 - **beta**: todo o conteúdo dentro, só polimento;
 - **1.0**: o lançamento.
 
-## Alfa 0.1.0 (ainda não publicada)
+## Alfa 0.1.0 (27 de dezembro de 2026)
 
 A primeira versão.
 
