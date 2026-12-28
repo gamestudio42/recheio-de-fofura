@@ -11,6 +11,8 @@ Both are inside the game and come from the packages `@fontsource/bagel-fat-one` 
 
 ### Bagel Fat One
 
+The outlines of the title letters, in `js/letras.js`, are taken from this font and stay under its licence.
+
 ```text
 Copyright 2022 The Bagel Fat Project Authors (https://github.com/JAMO-TYPEFACE/BagelFat)
 

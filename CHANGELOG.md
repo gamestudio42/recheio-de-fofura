@@ -8,6 +8,15 @@ Como o número anda:
 - **beta**: todo o conteúdo dentro, só polimento;
 - **1.0**: o lançamento.
 
+## Alfa 0.2.0 (27 de dezembro de 2026)
+
+O jogo ganhou abertura e cara própria.
+
+- **Abertura.** Um vale de confeitos com rio de chocolate. O título se monta em letras de biscoito recheado, e a Eliz passa voando na bisnaga. O primeiro clique liga o som e o segundo pula.
+- **Menus de doce.** Glacê escorrendo nas bandejas, abas de balinha embrulhada, botões de macaron e molduras de biscoito.
+- **Ícone** próprio, na aba do navegador.
+- No celular em pé, o título da abertura se arruma em três linhas.
+
 ## Alfa 0.1.0 (27 de dezembro de 2026)
 
 A primeira versão.

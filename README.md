@@ -1,3 +1,5 @@
+<p align="center"><img src="identidade/icone-512.png" alt="" width="120"></p>
+
 <h1 align="center">Recheio de Fofura</h1>
 
 <p align="center"><strong>A confeitaria da Eliz. Bake, fill and decorate sweets in a dollhouse kitchen that you furnish piece by piece.</strong></p>
@@ -16,10 +18,10 @@
 </p>
 
 <p align="center">
-  <a href="https://gamestudio42.github.io/recheio-de-fofura/"><img src="docs/screenshots/cover.jpg" alt="The title over a miniature kitchen with a pink chequered floor, a marble counter and a display case" width="800"></a>
+  <a href="https://gamestudio42.github.io/recheio-de-fofura/"><img src="docs/screenshots/cover.jpg" alt="The title in iced biscuit letters over a valley of sweets, with a giant doughnut, a chocolate river and Eliz riding a piping bag" width="800"></a>
 </p>
 
-> **Alpha 0.1.0.** The first version. Prices and balance are still being tested, and things may change or break.
+> **Alpha 0.2.0.** Now with an opening and its own look. Prices and balance are still being tested, and things may change or break.
 
 ## Manual
 

@@ -1,0 +1,3 @@
+// o filme da abertura, quadro a quadro, e a entrada na cozinha
+export default async ({ p, foto, J }) => { const u = new URL('../jogar.html', import.meta.url).href; await p.goto(u + '?parada&q=' + (process.env.Q || 'bonita')); await p.waitForFunction(() => window.conf?.ab); console.log('monta', await J(() => { const t = performance.now(); conf.abrir(); return Math.round(performance.now() - t) + ' ms'; }));
+  for (const t of (process.env.T || '0.6,2.2,3.6,4.6,5.6,6.4,7.2,8.7,11').split(',')) { await J(t => { conf.ab.t = 0; conf.ab.feito = false; for (let i = 0; i < t * 60; i++) conf.ab.passo(1 / 60); }, +t); await p.waitForTimeout(350); await foto('ab-' + t); } };

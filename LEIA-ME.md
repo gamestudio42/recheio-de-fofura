@@ -20,9 +20,9 @@ A confeitaria da Eliz: jogo de confeitaria em uma cozinha de maquete. Para jogar
 
 ## Para mexer
 
-- `node montar.mjs` refaz o `jogar.html`.
-- Peças: `js/itens.js`. Doces e enfeites: `js/doces.js`. Passos da bancada e bisnaga: `js/oficina.js`. Enfeites de festa: `js/festa.js`. Louça: `js/louca.js`. Livro de receitas: `js/livro.js`. Sala, pisos e papéis: `js/sala.js`. Pessoas: `js/gente.js`. O resto está em `js/main.js`.
-- `node ver.mjs fotos testes/ARQUIVO.mjs [bonita|media|leve] [intel]` joga no Chrome e fotografa. Testes: `jogar`, `decorar`, `salvar`, `cheia`, `celular`, `folha`, `leve`, `bisnaga`, `louca`, `livro`, `antigo`, `inspecao`, `festa`, `temas`, `pedidofesta`, `festacel`. `node testes/itens.mjs`, `doces.mjs`, `soltas.mjs` e `nan.mjs` conferem os modelos sem abrir o jogo.
+- `node montar.mjs` refaz o `jogar.html`. `node ferramentas/icone.mjs` refaz o ícone e `python ferramentas/letras.py`, o contorno das letras do título.
+- Peças: `js/itens.js`. Doces e enfeites: `js/doces.js`. Passos da bancada e bisnaga: `js/oficina.js`. Enfeites de festa: `js/festa.js`. Louça: `js/louca.js`. Livro de receitas: `js/livro.js`. Sala, pisos e papéis: `js/sala.js`. Pessoas: `js/gente.js`. Abertura: `js/abertura.js`. Desenhos dos menus: `js/glace.js`, com as regras em `docs/IDENTIDADE.md`. O resto está em `js/main.js`.
+- `node ver.mjs fotos testes/ARQUIVO.mjs [bonita|media|leve] [intel]` joga no Chrome e fotografa. Testes: `jogar`, `decorar`, `salvar`, `cheia`, `celular`, `folha`, `leve`, `bisnaga`, `louca`, `livro`, `antigo`, `inspecao`, `festa`, `temas`, `pedidofesta`, `festacel`, `abertura`, `filme`, `cara`, `fpsab`. `node testes/itens.mjs`, `doces.mjs`, `soltas.mjs` e `nan.mjs` conferem os modelos sem abrir o jogo.
 
 ## De onde veio cada coisa
 
